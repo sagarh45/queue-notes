@@ -1,0 +1,53 @@
+{
+  "summary": "Frontend-only regression + 3 new-feature test pass for Message-106 scope: (1) Deque visualizer, (2) Tabbed AlgoView on all 4 visualizers, (3) IDE-style CodeEditor in Playground + deque sample. All feature areas PASS. Wandbox live compile succeeded for both the new Deque sample and the regression Menu sample.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_scenarios_verified": [
+    "Navbar: [data-testid=nav-deque] present and scrolls to the #deque section which shows the '04 Double-Ended Queue' block.",
+    "Deque visualizer testids all present: deque-visualizer, deque-max-input, deque-value-input, deque-insertfront, deque-insertrear, deque-deletefront, deque-deleterear, deque-peekfront, deque-peekrear, deque-display, deque-isempty, deque-isfull, deque-reset, deque-explainer, deque-algo, deque-algo-copy, deque-algo-tabs, deque-history, deque-replay, deque-share-link, deque-share-png, deque-code, deque-code-copy, deque-speed-0.5/1/2.",
+    "Insert Front prepends element with a green FRONT badge; Insert Rear appends with a red REAR badge. Sequence insertFront 11 -> insertRear 22 -> insertFront 33 produces order [33, 11, 22] visually with FRONT on 33 and REAR on 22. Verified via DOM read.",
+    "Peek Front / Peek Rear highlight the correct cell and Explainer prints the correct value ('peekFront ... the FRONT element is 33', 'peekRear ... the REAR element is 22').",
+    "Delete Front removes from cell 0, Delete Rear removes from last cell (verified via explainer messages: 'deleteFront() -> removed X from the FRONT', 'deleteRear() -> removed Y from the REAR').",
+    "Overflow: with MAX=2 and deque full [10, 20], insertFront 99 was rejected. Explainer showed 'isFull() -> size == MAX (2) -> Overflow. No room at either end.' + Sonner toast 'Deque Overflow'.",
+    "Underflow: with deque empty, deleteFront shows explainer 'isEmpty() -> front == -1 -> Underflow. Nothing to delete.' and Sonner toast 'Deque Underflow'.",
+    "isEmpty? on empty -> 'TRUE', on non-empty -> 'FALSE ... holds N element(s)'. isFull? at MAX=2 with 2 elements -> 'TRUE. Both ends are blocked.'; otherwise -> 'FALSE. Space remains.'",
+    "Display traverses front -> rear cell by cell (progressive highlight) and ends with 'display() complete -> front to rear: [ ... ]'.",
+    "MAX input: enter 2 -> 2 slots, enter 4 -> 4 slots. On change the deque is reset and 'MAX capacity set to N - deque reset.' explainer is shown. Values out of [2, 12] are ignored (input reverts on blur).",
+    "Custom value input works (typed value used; blank falls back to random 10-99).",
+    "Operation History logs every insertFront/insertRear/deleteFront/deleteRear/peek/check/display/reset with correct labels.",
+    "Replay Session ([data-testid=deque-replay]) faithfully re-runs the history end-to-end (verified with a mix of insertFront/insertRear/deleteRear producing the same final visual state given the same history sequence).",
+    "Speed control 0.5x / 1x / 2x present and affects display/replay pacing.",
+    "Copy Share Link and Save PNG buttons exist and clickable.",
+    "AlgoView (tabbed, white background, syntax highlighted) present on ALL FOUR visualizers: linear-algo, circular-algo, priority-algo, deque-algo. Each renders a *-algo-tabs row.",
+    "Linear/Circular/Priority AlgoView expose 6 tabs each (enqueue, dequeue, peek, display, isempty, isfull). Testid [data-testid=linear-algo-tab-dequeue] clicked and header switched to 'dequeue()'.",
+    "Deque AlgoView exposes 9 tabs: insertfront, insertrear, deletefront, deleterear, peekfront, peekrear, display, isempty, isfull. Each tab clickable, header updates correctly (e.g. 'isFull()').",
+    "Auto-tab sync: running an operation on the visualizer (e.g. clicking Insert Front) auto-selects the matching tab in the algo panel (header changed to 'insertFront(value)').",
+    "[data-testid=deque-algo-copy] button (and same on linear/circular/priority) present and clickable.",
+    "IDE-style CodeEditor in Playground: [data-testid=playground-code] textarea present; gutter shows sequential line numbers (1..N verified in DOM); syntax-highlighted <pre> layer visible behind transparent textarea (verified visually via screenshot - keywords/strings colored).",
+    "Sample switcher now has 5 buttons: linear/circular/priority/deque/menu. [data-testid=playground-sample-deque] loads a 3089-char C program containing 'insertFront'.",
+    "Wandbox live compile - Deque sample with stdin '2\\n10\\n2\\n20\\n1\\n5\\n5\\n6\\n' compiled and ran successfully (~10s); output contained 'Inserted 10 at rear', 'Inserted 20 at rear', menu prompts etc.",
+    "Wandbox live compile - Menu (Switch-Case) sample with default stdin produced 'Enqueued 10', 'Enqueued 20', 'Enqueued 30' as expected. Toast 'Program executed / Compiled with gcc-13.2.0-c' fired.",
+    "[data-testid=playground-reset] restores the current sample's source code."
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "MINOR UX: reset() in all four visualizers (Linear/Circular/Priority/Deque) does NOT clear the history log - it only appends a 'reset' entry. As a result, clicking Replay Session AFTER a Reset replays ALL prior operations (including those the user thought were 'erased' by the reset). Users may expect Reset to also clear history so replay starts blank. Consider either (a) clearing setHistory([]) inside reset, or (b) making replay start from the last reset entry in history. Not blocking but worth aligning across the 4 visualizers.",
+    "MINOR: reset() also does not clear the value input field or the shared-link URL param - only items/explanation/algo state. Fine, just noting.",
+    "DEQUE_ALGOS C snippets ('insertFront if front==0 -> front=MAX-1', wrap-around etc.) describe a CIRCULAR array implementation, but the DequeVisualizer uses a LOGICAL array (index 0 = front, unshift/pop). The visualizer behavior is correct for a deque, and the tabbed code is educational, but the code shown does not exactly mirror the visualizer's internal model. Consider a note in the panel or align the model.",
+    "AlgoView.jsx uses dangerouslySetInnerHTML with highlightLine() on developer-authored static strings (LINEAR_ALGOS/CIRCULAR_ALGOS/PRIORITY_ALGOS/DEQUE_ALGOS). Safe today. If ever fed user-provided C source, sanitize.",
+    "CodeEditor.jsx: horizontal scroll of the highlighted <pre> is driven via transform: translate(-scroll.left). Works, but very long lines that wrap inside the textarea vs. no-wrap in <pre> could drift. Not seen in samples but worth stress-testing with very long lines.",
+    "Console notice from prior iteration ('<span> cannot be a child of <option>') still applies - low priority."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "100% (all in-scope scenarios pass)"},
+  "seed_data_creation": "None (pure frontend, no persistence)",
+  "test_credentials": "N/A",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Notes: (1) Deque cell values and FRONT/REAR badges both use span.font-mono.font-bold - if reading values via all_inner_texts filter out 'FRONT'/'REAR' strings. (2) Deque items list uses framer-motion AnimatePresence with exit animations ~200-300ms; wait 500ms+ after delete to read final DOM state. (3) Replay uses 1100/speed ms per step; total wait must be >= steps * 1100ms. Reset does NOT clear history (see review comment) so replay-after-reset replays original ops. (4) Deque algo tab testids are lowercased: deque-algo-tab-insertfront (no camelCase). Nine tabs total. (5) Wandbox deque sample first-run cold start ~8-12s, subsequent ~5s. (6) playground-code is a textarea overlaid on a highlighted <pre>; input_value() works, textContent of the pre also works for highlighted snapshot."
+}

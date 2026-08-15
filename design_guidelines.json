@@ -1,0 +1,129 @@
+{
+  "project_type": "hybrid_fullstack (frontend-heavy educational visualization / landing page)",
+  "theme": "light",
+  "archetype": "Swiss Brutalist & Technical Precision (Archetype 4 Fusion)",
+  "typography": {
+    "strategy": "The 'Swiss Brutalist' (Tech/Art) - Radical weight contrast (Black vs Light).",
+    "fonts": {
+      "headings": {
+        "family": "Cabinet Grotesk, sans-serif",
+        "weights": ["300", "800", "900"],
+        "instructions": "Use font-black for massive impact. Extreme tracking-tighter for sizes > text-4xl. Never center by default."
+      },
+      "body": {
+        "family": "IBM Plex Sans, sans-serif",
+        "weights": ["400", "500"],
+        "instructions": "Clean, readable, leading-relaxed for theory sections."
+      },
+      "mono": {
+        "family": "JetBrains Mono, monospace",
+        "weights": ["400", "700"],
+        "instructions": "MANDATORY for C code blocks, micro-labels, algorithm steps, and array index numbers. Overlines must be uppercase + tracking-[0.2em]."
+      }
+    },
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl md:text-7xl font-black tracking-tighter leading-none",
+      "h2": "text-3xl sm:text-4xl font-extrabold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "body": "text-base md:text-lg text-neutral-800",
+      "micro": "text-xs font-mono uppercase tracking-[0.2em] text-neutral-500"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#F9F9F6",
+      "surface": "#FFFFFF",
+      "surface_alt": "#F0F0EA",
+      "text_primary": "#0A0A0A",
+      "text_secondary": "#4A4A4A",
+      "accent_primary": "#0033FF",
+      "accent_enqueue": "#00C853",
+      "accent_dequeue": "#FF2A00",
+      "accent_warning": "#FFC900",
+      "border": "#1A1A1A"
+    },
+    "rules": {
+      "tinted_grey": "Never use pure #000000 or #808080. Greys must be tinted slightly warm (sand/bone) to fit the #F9F9F6 base.",
+      "contrast": "Ensure strictly APCA/WCAG compliant contrasts. Text on accents must be #FFFFFF or #0A0A0A depending on the accent."
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing (2-3x standard). Use padding scale p-8, p-12, p-16 for structural blocks.",
+    "grid": {
+      "mode": "MODE A: THE 'TETRIS' GRID (Asymmetry & Visual Tension)",
+      "specs": "grid-cols-1 md:grid-cols-12 gap-8. Mix spans (e.g., col-span-8 for interactive visualizer, col-span-4 for theory/controls). Never fill 100% perfectly without intention."
+    },
+    "borders": "1px solid #1A1A1A for containers to create a technical blueprint/architectural feel.",
+    "radius": "rounded-none or minimal rounded-sm (2px) - avoid soft bubbly corners."
+  },
+  "visual_enhancers": {
+    "shadows": "Neo-Brutalist Hard Shadows: shadow-[4px_4px_0px_#0A0A0A] or shadow-[8px_8px_0px_#0A0A0A] for interactive bento boxes. No soft dropshadows.",
+    "textures": "Subtle grain/noise overlay (opacity-30) fixed on the background to kill digital flatness.",
+    "surfaces": "Use 'Grid Borders (The Technical Look)' for data structures to expose the skeleton."
+  },
+  "motion": {
+    "libraries": ["framer-motion", "lenis"],
+    "scroll": "MANDATORY: Initialize Lenis for smooth momentum scrolling. It gives the educational narrative a cinematic flow.",
+    "interactions": {
+      "hover": "-translate-y-1 with hard shadow expansion.",
+      "visualizers": "Use framer-motion `layout` prop heavily. For Priority Queue, automatic reordering must animate smoothly using spring physics (stiffness: 300, damping: 30)."
+    }
+  },
+  "components": {
+    "hero": {
+      "layout": "Massive typographic hero. Left-aligned.",
+      "animation": "Kinetic on-load masked line reveal for 'Queue Data Structures'.",
+      "background": "Use image URL provided with low opacity + technical grid pattern overlay."
+    },
+    "marquee": {
+      "style": "The 'Editorial Ribbon'. Pale background, dark font-mono text. Slow smooth drift.",
+      "content": "LINEAR QUEUE // CIRCULAR QUEUE // PRIORITY QUEUE // C PROGRAMMING //"
+    },
+    "visualizers": {
+      "linear": "Horizontal bento box. Array slots are square divs. Animated enqueue/dequeue block entering/exiting the array. Pointer references for FRONT and REAR.",
+      "circular": "Interactive rotating circular layout. Array slots distributed using polar coordinates. Visually rotates when enqueueing to represent the circular nature.",
+      "priority": "Vertical stack or tiered layout. Each block has a priority badge. When enqueued, it automatically slides (framer-motion layoutId) into the correct sorted position."
+    },
+    "code_blocks": {
+      "style": "Retro-Futurism (Terminal Look). Deep black background (#0A0A0A), bright syntax highlighting.",
+      "features": "C program (switch-case menu). Prominent 'Copy Code' button with framer-motion tap scale and success toast."
+    },
+    "theory_notes": {
+      "style": "Numbered manifesto chapters. Massive step numbers in font-black. Strict Swiss grid alignment for text."
+    }
+  },
+  "image_urls": [
+    {
+      "url": "https://images.unsplash.com/photo-1491183672482-d0af0e44929d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwdGVjaG5pY2FsJTIwZ3JpZCUyMHBhcGVyfGVufDB8fHx3aGl0ZXwxNzg2NzY3NDc4fDA&ixlib=rb-4.1.0&q=85",
+      "category": "hero_background",
+      "description": "Minimalist white rectangular panel 3D wallpaper. Use with low opacity (10-20%) and mix-blend-multiply in the hero section to create an architectural vibe."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1664526937033-fe2c11f1be25?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwzfHx0ZWNobmljYWwlMjBhcmNoaXRlY3R1cmUlMjBkaWFncmFtJTIwYWJzdHJhY3R8ZW58MHx8fGJsdWV8MTc4Njc2NzQ4NHww&ixlib=rb-4.1.0&q=85",
+      "category": "chapter_covers",
+      "description": "Technical architecture diagram abstract. Use as an accent image inside the 'Theory Notes' or 'Algorithm' bento cards, clipped with grayscale filter."
+    }
+  ],
+  "accessibility": {
+    "contrast": "Minimum 4.5:1. Text over images must have solid backing or heavy text-shadow.",
+    "testing": "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., data-testid='enqueue-button')."
+  },
+  "instructions_to_main_agent": [
+    "Install required dependencies: framer-motion, lucide-react (or phosphor), @studio-freight/lenis, sonner.",
+    "Setup Tailwind config with required fonts (Cabinet Grotesk, IBM Plex Sans, JetBrains Mono). Include these via Google Fonts or standard imports.",
+    "Implement a unified state management for the Queues (React useState/useReducer) to handle Array state, Front, Rear, and Max Size.",
+    "For the visualizer, explicitly map state changes to Framer Motion 'layout' animations.",
+    "Create a complex C program block containing switch-case queue operations. Include syntax highlighting CSS (can use raw CSS for span colors) and a copy-to-clipboard function that triggers a Sonner toast."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "You MUST NOT apply universal transition (e.g., transition: all). Target specific properties.",
+    "You MUST NOT center align the app container (.App { text-align: center; }).",
+    "Every interaction needs micro-animations - hover states, transitions.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "NEVER use placeholder text for images. Use provided image URLs.",
+    "Use sonner for toasts.",
+    "All interactive elements MUST include data-testid attribute in kebab-case."
+  ]
+}

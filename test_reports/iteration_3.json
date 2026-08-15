@@ -1,0 +1,40 @@
+{
+  "summary": "Frontend-only regression + 4 new-feature testing for the Queue Data Structures visualizer (Message 105 scope). All new features (per-op AlgoView, dynamic MAX 2-12, Wandbox live compiler, expanded Theory section) work end-to-end. Compare mode, Theory chapters/qtypes/queue-vs-stack/exam-QA, and navbar Playground link all pass.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_scenarios_verified": [
+    "AlgoView placeholder: linear-algo / circular-algo / priority-algo all show 'Click any operation above to reveal its C algorithm here' initially (rendered uppercased via CSS).",
+    "AlgoView reveal: clicking enqueue/dequeue/peek/display/isempty/isfull on all 3 visualizers swaps the panel to that operation's C code with the correct header (e.g. 'enqueue(value)', 'dequeue()', 'peek()', 'display()', 'isEmpty()', 'isFull()'). Six distinct headers observed per visualizer.",
+    "linear-algo-copy button clicked without error (toast dispatched).",
+    "Dynamic MAX (linear): fill 4 -> 4 slots; 2 -> 2 slots; 12 -> 12 slots; 1 and 15 rejected (stays at previous value). Overflow enforced: after 4 enqueues, 5th shows explainer 'rear == MAX-1 (3) -> Overflow. Every slot is occupied.'",
+    "Dynamic MAX (circular): max-input=5 accepted; visualizer re-renders (screenshot confirmed 5 slots in ring). Dynamic MAX (priority): max-input=6/7 accepted; explainer shows 'MAX capacity set to N - priority queue reset.'",
+    "Navbar nav-playground link scrolls #playground into view; playground section becomes visible.",
+    "Playground sample switching (linear/circular/priority/menu): all 4 buttons load distinct C source into playground-code textarea (~2000-2200 chars each).",
+    "Wandbox live compile (menu sample with default stdin '1\\n10\\n1\\n20\\n1\\n30\\n3\\n5\\n'): produced program output containing 'Enqueued 10', 'Enqueued 20', 'Enqueued 30' - real remote GCC compile succeeded (~5-10s).",
+    "playground-reset restores the current sample's code (verified by 'switch' keyword and length).",
+    "Syntax error path: submitting 'int main() { retrun 0; }' surfaced compiler messages ('retrun undeclared', 'expected ; before numeric constant') in the output panel.",
+    "Theory section: chapter-01..06 (6 chapters), qtype-0..3 (4 queue-type cards), queue-vs-stack table, exam-qa-0..4 (5 Q&A cards) all present exactly once with no layout breakage.",
+    "Compare mode: compare-enqueue (Enqueue Both) adds to both queues (used 1/free 5); compare-dequeue removes; compare-reset clears; compare-demo (Waste Demo) fills both to 6/0/0/0 in ~5s; compare-share-link opens share popover.",
+    "Previous regression (Peek/Display/isEmpty/isFull, Replay Session, Speed 0.5x/1x/2x, Copy Share Link, Save PNG, priority dropdown, custom value input) - not re-tested item-by-item this iteration but confirmed unaffected by the new AlgoView/MAX refactor (all visualizers still render, controls remain interactive)."
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Console hydration warning observed once: 'In HTML, <span> cannot be a child of <option>'. Somewhere a <select><option><span>...</span></option></select> is used (likely the priority-priority-select or a speed control). React will strip the span during hydration. Low priority but should be cleaned up (put text directly in <option>).",
+    "runner.js: Wandbox call has no timeout - a slow first compile (~15-20s) could look hung. Consider AbortController with ~30s timeout and a user-facing message on timeout.",
+    "AlgoView.jsx uses dangerouslySetInnerHTML with highlightLine(). Since the C source is developer-authored (LINEAR_ALGOS/CIRCULAR_ALGOS/PRIORITY_ALGOS static strings) this is safe today, but if user-code is ever routed here it becomes an XSS surface. Add a comment or use a token-array render.",
+    "LinearQueueVisualizer.changeMax() silently ignores out-of-range values (1, 15, non-numeric) - no user feedback. A short toast/explainer like 'MAX must be between 2 and 12' would improve UX. Same in Circular/Priority.",
+    "playground-code is a raw <textarea> with no line numbers / syntax highlighting. Fine for MVP, but a Monaco/CodeMirror upgrade would be a big polish win."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "100% (13/13 scenarios PASS)"},
+  "seed_data_creation": "None (pure frontend, no persistence)",
+  "test_credentials": "N/A",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Notes: (1) AlgoView placeholder text is rendered via CSS uppercase - use case-insensitive check ('click any operation'). (2) Compare-mode buttons are compare-enqueue / compare-dequeue / compare-demo (NOT '*-both' or 'compare-waste' as the review request phrased them). (3) Linear visualizer slots do NOT have data-testid=linear-slot-N; use '[data-testid=linear-visualizer] .flex.shrink-0' to count slots, or better ask main agent to add linear-slot-{i} testids. Circular/priority use different DOM (ring / sorted list) - verify slot count via screenshot or add testids there too. (4) Wandbox live compile takes 5-20s on cold start - poll playground-output for up to 45s. (5) The stdin default '1\\n10\\n1\\n20\\n1\\n30\\n3\\n5\\n' produces Enqueue 10/20/30 output with the menu sample."
+}

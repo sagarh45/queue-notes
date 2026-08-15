@@ -1,0 +1,128 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,700,800,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+}
+
+code, pre {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 0 0% 3.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 3.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 3.9%;
+        --primary: 0 0% 9%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 0 0% 96.1%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 0 0% 96.1%;
+        --muted-foreground: 0 0% 4%;
+        --accent: 0 0% 96.1%;
+        --accent-foreground: 0 0% 9%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 89.8%;
+        --input: 0 0% 89.8%;
+        --ring: 0 0% 3.9%;
+        --radius: 0.5rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+}
+
+.App {
+    color: #0A0A0A;
+}
+
+/* Toast description — was muted gray */
+[data-sonner-toast] [data-description],
+[data-sonner-toaster] [data-description] {
+    color: #0A0A0A !important;
+}
+
+/* ---- Kinetic hero masked reveal ---- */
+.mask-line {
+    overflow: hidden;
+    display: block;
+}
+
+/* ---- Editorial marquee ---- */
+@keyframes marquee-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.marquee-track {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: marquee-drift 32s linear infinite;
+}
+
+/* ---- Grain / noise overlay (disabled — washed out light text) ---- */
+.grain::before {
+    display: none;
+}
+
+/* ---- Blueprint grid pattern ---- */
+.blueprint {
+    background-image:
+        linear-gradient(to right, rgba(10,10,10,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10,10,10,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* ---- Hard neo-brutalist shadow helpers ---- */
+.hard-shadow { box-shadow: 4px 4px 0px #0A0A0A; }
+.hard-shadow-lg { box-shadow: 8px 8px 0px #0A0A0A; }
+
+/* ---- C syntax highlighting (terminal look) ---- */
+.code-body { color: #0A0A0A; }
+.code-body.code-dark { color: #E6E6E6; }
+.tok-comment { color: #6A9955; font-style: italic; }
+.tok-string  { color: #CE9178; }
+.tok-pre     { color: #C586C0; }
+.tok-num     { color: #B5CEA8; }
+.tok-kw      { color: #569CD6; }
+.tok-fn      { color: #DCDCAA; }
+
+/* ---- C syntax highlighting (light / paper look) ---- */
+.tokl-comment { color: #0A0A0A; font-style: italic; }
+.tokl-string  { color: #A31515; }
+.tokl-pre     { color: #7C3AED; }
+.tokl-num     { color: #098658; }
+.tokl-kw      { color: #0033FF; font-weight: 700; }
+.tokl-fn      { color: #A15C00; font-weight: 600; }
+
+.code-line { display: flex; }
+.code-line .ln {
+    display: inline-block;
+    width: 2.5rem;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 1rem;
+    color: #0A0A0A;
+    user-select: none;
+}
+.code-body.text-ink .ln { color: #0A0A0A; width: 3rem; }
+.code-line .lc { white-space: pre; }
+
+/* selection */
+::selection { background: #0033FF; color: #fff; }
